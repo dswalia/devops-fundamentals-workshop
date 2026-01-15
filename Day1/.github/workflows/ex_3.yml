@@ -1,0 +1,40 @@
+name: Exercise 3
+
+on:
+  push:
+    branches:
+      - 'exercise3_**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Execute main.sh
+        run: |-
+          cd exercise3
+          chmod +x main.sh
+          bash main.sh
+
+      - name: Check solution
+        run: |-
+          cd exercise3
+          if (curl --silent google.com | grep -o "google.com")
+          then
+          echo "curl is installed"
+          if (grep -o "Welcome to Academic Club." < index.html)
+          then
+          echo "index.html is altered"
+          exit 0
+          else
+          echo "index.html text transformation task failed"
+          fi
+          else
+          echo "curl is not installed"
+          fi

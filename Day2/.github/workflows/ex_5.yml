@@ -1,0 +1,35 @@
+name: Exercise 5
+
+on:
+  push:
+    branches:
+      - 'exercise5_**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Install curl
+        run: |-
+          sudo apt install curl
+
+      - name: Build Dockerfile
+        run: |-
+          docker build --tag mydockerimage -f exercise5/Dockerfile.main.df .
+          docker run -i -d -p 80:80 --name mynginx mydockerimage
+          docker exec mynginx /bin/bash -c "nginx"
+
+      - name: Check solution
+        run: |-
+          if (curl localhost:80 | grep -o "Welcome to Academic Club.")
+          then
+          echo "Successful"
+          exit 0
+          fi

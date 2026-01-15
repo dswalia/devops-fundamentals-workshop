@@ -1,0 +1,23 @@
+name: Exercise 1
+
+on:
+  push:
+    branches:
+      - 'exercise1_**'
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+    
+      - name: Check content
+        run: |-
+          cd exercise1
+          diff -s -q main.txt expected.txt

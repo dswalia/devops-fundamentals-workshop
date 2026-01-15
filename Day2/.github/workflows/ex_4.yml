@@ -1,0 +1,33 @@
+name: Exercise 4
+
+on:
+  push:
+    branches:
+      - 'exercise4_**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Execute main.sh
+        run: |-
+          cd exercise4
+          chmod +x main.sh
+          bash main.sh
+
+      - name: Check solution
+        run: |-
+          docker ps
+          if (docker inspect --format '{{.HostConfig.PortBindings}}' mydb | grep -o "4040" && docker inspect --format '{{.Config.Env}}' mydb | grep -o "admin")
+          then
+          echo "Successful"
+          exit 0
+          fi
+          
